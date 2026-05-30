@@ -1,0 +1,756 @@
+/* =====================================================================
+   LAZY PHOTOSHOP — style.css
+   LivingBots.io | Teacher-friendly Photopea/Photoshop lesson page
+   ===================================================================== */
+
+/* ---- CSS Custom Properties (design tokens) ---- */
+:root {
+  --lion-gold:   #e0a23f;
+  --lion-dark:   #4a2b0f;   /* warm dark brown for text */
+  --lion-green:  #6a8d6a;
+  --lion-cream:  #f8f0e3;
+  --lion-accent: #ffcc80;
+  --bg:          #f4f0e8;
+  --text:        #4a2b0f;
+  --card-bg:     var(--lion-cream);
+  --shadow:      rgba(0, 0, 0, 0.2);
+  --progress-bg: #e0e0e0;
+}
+
+/* Dark mode overrides — toggled via JS on <body data-theme="dark"> */
+[data-theme="dark"] {
+  --bg:          #2a2a2a;
+  --text:        #f4f0e3;
+  --card-bg:     #3a3a3a;
+  --shadow:      rgba(255, 255, 255, 0.2);
+  --progress-bg: #555;
+}
+
+/* ---- Reset & Base ---- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Nunito', 'Arial', sans-serif;
+  background: radial-gradient(circle, var(--lion-cream) 0%, var(--bg) 100%);
+  color: var(--text);
+  font-weight: bold;
+  overflow-x: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ---- Header ---- */
+header {
+  background: linear-gradient(135deg, var(--lion-gold), #f4b95f);
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+  box-shadow: 0 8px 25px var(--shadow);
+  border-bottom: 2px solid #d3d3d3;
+  border-top: 4px solid var(--lion-green);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 3.2em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Lion emoji — click to toggle dark/light mode */
+header .emoji {
+  font-size: 1.5em;
+  cursor: pointer;
+  display: inline-block;
+  transition: transform 0.25s ease, text-shadow 0.3s;
+}
+
+header .emoji:hover {
+  transform: scale(1.3) rotate(10deg);
+  text-shadow: 0 0 5px var(--lion-gold);
+}
+
+/* ---- Navigation Bar ---- */
+nav {
+  background: var(--lion-green);
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 1.3em;
+  letter-spacing: 1px;
+  box-shadow: 0 2px 5px var(--shadow);
+  border-bottom: 2px solid #d3d3d3;
+}
+
+/* ---- Two-Column Layout ---- */
+.main-layout {
+  display: flex;
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 30px;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* ---- Checklist Sidebar ---- */
+.checklist-section {
+  flex: 1;
+  min-width: 300px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 8px 25px var(--shadow);
+  transition: background 0.3s;
+  text-align: center;
+  border: 2px solid silver;
+}
+
+/* Lion image inside the sidebar */
+.checklist-section img {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition: transform 0.4s ease-out;
+  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.checklist-section img:hover {
+  transform: scale(1.02);
+}
+
+.checklist-section h4 {
+  margin: 0 0 20px;
+  font-size: 1.2em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* Checklist labels */
+.checklist-section label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  margin-top: 25px;
+  font-size: 0.9em;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* Custom checkbox styling */
+.checklist-section input[type="checkbox"] {
+  margin-right: 12px;
+  transform: scale(1.4);
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--lion-dark);
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+  flex-shrink: 0;
+}
+
+.checklist-section input[type="checkbox"]:checked {
+  background: var(--lion-green);
+  border-color: var(--lion-green);
+  /* Inline SVG checkmark */
+  background-image: url('data:image/svg+xml;utf8,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M4%2010%20L8%2014%20L16%206%22/%3E%3C/svg%3E');
+  animation: checkmark 0.4s ease forwards;
+}
+
+.checklist-section input[type="checkbox"]:hover {
+  transform: scale(1.5);
+}
+
+@keyframes checkmark {
+  0%   { transform: scale(0.8); }
+  60%  { transform: scale(1.2); }
+  100% { transform: scale(1.4); }
+}
+
+/* ---- Progress Bar ---- */
+.progress-bar {
+  height: 15px;
+  background: var(--progress-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--lion-green), #8ab876);
+  width: 0%;
+  transition: width 0.5s ease-in-out;
+  animation: progressGlow 2s infinite;
+}
+
+@keyframes progressGlow {
+  0%   { box-shadow: 0 0 5px var(--lion-green); }
+  50%  { box-shadow: 0 0 15px var(--lion-green); }
+  100% { box-shadow: 0 0 5px var(--lion-green); }
+}
+
+.score-display {
+  font-size: 1.4em;
+  color: var(--text);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.level-badge {
+  text-align: center;
+  font-size: 1em;
+  color: var(--lion-gold);
+  margin-top: 15px;
+  margin-bottom: 20px;
+  padding: 10px;
+  background: var(--progress-bg);
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+/* ---- Mission Content Section ---- */
+.content-section {
+  flex: 3;
+  min-width: 300px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 8px 25px var(--shadow);
+  transition: background 0.3s;
+  border: 2px solid silver;
+}
+
+/* ---- Collapsible Steps (<details>) ---- */
+details {
+  margin: 20px 0;
+  background: var(--card-bg);
+  border-left: 6px solid var(--lion-gold);
+  padding: 20px;
+  border-radius: 12px;
+  border: 2px solid silver;
+  transition: transform 0.3s ease;
+}
+
+details:hover {
+  transform: translateX(5px);
+}
+
+summary {
+  font-weight: bold;
+  cursor: pointer;
+  padding: 15px 15px 15px 40px;
+  background: var(--progress-bg);
+  border-radius: 12px;
+  list-style: none;   /* hides default browser arrow */
+  position: relative;
+}
+
+/* Custom triangle arrow */
+summary::before {
+  content: "▶";
+  position: absolute;
+  left: 15px;
+  color: var(--lion-gold);
+  font-size: 1.2em;
+  transition: transform 0.3s ease;
+}
+
+details[open] summary::before {
+  content: "▼";
+}
+
+/* ---- Tutorial Video Placeholder ---- */
+/* Hidden by default; .show-video class reveals it */
+.video-placeholder {
+  margin-top: 20px;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.show-video .video-placeholder {
+  display: block;
+  opacity: 1;
+}
+
+/* Prevent interaction with placeholder iframes (no src yet) */
+.video-placeholder iframe {
+  pointer-events: none;
+}
+
+/* Once a real src is set, re-enable interaction */
+.video-placeholder iframe[src]:not([src="#"]) {
+  pointer-events: auto;
+}
+
+/* ---- Buttons ---- */
+button {
+  background: var(--lion-gold);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: 'Nunito', 'Arial', sans-serif;
+  font-weight: bold;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+
+button:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 10px var(--lion-dark);
+}
+
+button:active {
+  transform: translateY(2px);
+}
+
+/* Tooltip for buttons with a title attribute */
+button[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--lion-dark);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.8em;
+  white-space: nowrap;
+  z-index: 1000;
+}
+
+/* "Video not live" tooltip for all Watch Tutorial buttons */
+button[onclick*="toggleVideo"]:hover::after {
+  content: "Video links coming soon!";
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--lion-dark);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.8em;
+  white-space: nowrap;
+  z-index: 1000;
+}
+
+/* Download button in sidebar */
+.download-button,
+#download-button {
+  display: block;
+  margin: 10px auto 30px;
+}
+
+/* ---- Typography Helpers ---- */
+.key-term {
+  font-weight: bold;
+  color: var(--lion-green);
+}
+
+.description {
+  font-family: 'Nunito Sans', 'Arial', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  font-size: 1.1em;
+}
+
+.checklist-section .description {
+  font-size: 0.8em;
+}
+
+.description ul {
+  margin: 15px 0;
+  padding-left: 25px;
+}
+
+.description li {
+  margin-bottom: 10px;
+}
+
+/* ---- Download Popup ---- */
+.download-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px var(--shadow);
+  z-index: 1002;
+  text-align: center;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.download-popup.show {
+  display: block;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.download-popup .image-wrapper {
+  max-width: 100%;
+  margin-bottom: 20px;
+}
+
+.download-popup .image-wrapper img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.download-popup .close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 1.5em;
+  cursor: pointer;
+  color: var(--text);
+  box-shadow: none;
+}
+
+.download-popup .close-button:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.download-popup .download-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 10px;
+}
+
+.download-popup .download-buttons button {
+  background: var(--lion-accent);
+  padding: 15px 80px;
+  font-size: 1em;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  white-space: normal;
+  line-height: 1.2;
+  max-width: 200px;
+}
+
+.download-popup .download-explanation small {
+  font-size: 0.7em;
+  color: var(--text);
+  font-style: italic;
+  display: block;
+  margin-top: 10px;
+}
+
+/* ---- Toast Popup Notification ---- */
+.popup {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--lion-green);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 12px;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 0.5s, transform 0.5s;
+  z-index: 1001;
+}
+
+.popup.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- Vocabulary Terms Section ---- */
+.terms-section {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 30px;
+  margin: 30px auto;
+  max-width: 1200px;
+  box-shadow: 0 8px 25px var(--shadow);
+  text-align: center;
+  border: 2px solid silver;
+}
+
+.terms-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+/* Each vocabulary card has a slight 3D tilt on load, flattens on hover */
+.term-card {
+  width: 240px;
+  height: 240px;
+  perspective: 1000px;
+  cursor: pointer;
+  transform: perspective(1000px) rotateY(5deg);
+  transition: transform 0.3s ease;
+}
+
+.term-card:hover,
+.term-card:focus {
+  transform: perspective(1000px) rotateY(0deg) scale(1.03);
+  outline: 3px solid var(--lion-gold);
+  border-radius: 12px;
+}
+
+.term-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, var(--card-bg), #e0e0e0);
+  border: 3px solid var(--lion-gold);
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .term-card-inner {
+  background: linear-gradient(145deg, var(--card-bg), #4a4a4a);
+}
+
+.term-card:hover .term-card-inner,
+.term-card:focus .term-card-inner {
+  box-shadow: 0 8px 15px var(--shadow);
+  border-color: var(--lion-accent);
+}
+
+/* Top 40% of card: term name */
+.term-front {
+  font-family: 'Nunito', 'Arial', sans-serif;
+  font-weight: bold;
+  color: var(--text);
+  padding: 10px;
+  text-align: center;
+  height: 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .term-front {
+  background: var(--lion-green);
+}
+
+/* Bottom 60% of card: definition, slides up on hover */
+.term-back {
+  font-family: 'Nunito Sans', 'Arial', sans-serif;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.6;
+  background: var(--card-bg);
+  padding: 10px;
+  text-align: center;
+  position: absolute;
+  top: 40%;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  font-size: 0.75em;
+  opacity: 0;
+  border-top: 1px solid var(--lion-gold);
+  overflow-wrap: break-word;
+  transition: opacity 0.5s ease;
+}
+
+.term-card:hover .term-back,
+.term-card:focus .term-back {
+  opacity: 1;
+  animation: slideUp 0.5s ease forwards;
+}
+
+@keyframes slideUp {
+  0%   { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- File Submission Section ---- */
+.submission-section {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 30px;
+  margin: 30px auto;
+  max-width: 1200px;
+  box-shadow: 0 8px 25px var(--shadow);
+  text-align: center;
+  border: 2px solid silver;
+}
+
+.submission-section input[type="file"] {
+  margin: 15px 0;
+}
+
+/* ---- Gallery Carousel ---- */
+.carousel-section {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 30px;
+  margin: 30px auto;
+  max-width: 1200px;
+  box-shadow: 0 8px 25px var(--shadow);
+  text-align: center;
+  border: 2px solid silver;
+  overflow: hidden;
+}
+
+.carousel-container {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* JS sets the track width based on image count; animation scrolls it */
+.carousel-track {
+  display: flex;
+  animation: scroll 16s linear infinite;
+}
+
+.carousel-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(var(--scroll-distance, -1040px)); }
+}
+
+.carousel-item {
+  flex: 0 0 240px;
+  margin: 0 10px;
+}
+
+.carousel-item img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 3px solid var(--lion-gold);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.carousel-item img:hover {
+  transform: scale(1.05);
+}
+
+/* ---- Footer ---- */
+footer {
+  background: linear-gradient(135deg, var(--lion-gold), #f4b95f);
+  color: white;
+  text-align: center;
+  padding: 50px;
+  margin-top: 40px;
+  border-top: 4px solid var(--lion-green);
+  border-radius: 12px;
+  box-shadow: 0 -8px 25px var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0.95;
+}
+
+footer p {
+  margin: 0;
+  font-size: 1.4em;
+  font-family: 'Nunito', 'Arial', sans-serif;
+  font-weight: bold;
+}
+
+footer a {
+  color: white;
+  text-decoration: none;
+  transition: text-shadow 0.3s;
+}
+
+footer a:hover {
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+/* ---- Responsive: Tablet ---- */
+@media (max-width: 768px) {
+  .main-layout {
+    flex-direction: column;
+    gap: 20px;
+    padding: 25px;
+  }
+
+  .checklist-section,
+  .content-section,
+  .submission-section,
+  .terms-section,
+  .carousel-section {
+    min-width: 100%;
+    padding: 25px;
+  }
+
+  .term-card {
+    width: 100%;
+    height: 240px;
+  }
+
+  .carousel-item {
+    flex: 0 0 200px;
+  }
+
+  .carousel-item img {
+    height: 200px;
+  }
+
+  header h1 {
+    font-size: 2.8em;
+  }
+
+  .content-section h2,
+  .terms-section h2,
+  .carousel-section h2 {
+    font-size: 2em;
+  }
+
+  footer {
+    padding: 35px;
+  }
+
+  footer p {
+    font-size: 1.3em;
+  }
+
+  .download-popup {
+    max-width: 90%;
+  }
+}
+
+/* ---- Responsive: Mobile ---- */
+@media (max-width: 600px) {
+  body {
+    font-size: 90%;
+  }
+
+  .carousel-item {
+    flex: 0 0 150px;
+  }
+
+  .carousel-item img {
+    height: 150px;
+  }
+}

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lazy Photoshop | LivingBots</title>
+
+  <!-- Google Fonts: Futura-style headings and condensed body text -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Nunito+Sans:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Confetti library for celebration effects -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <!-- Lion emoji toggles dark/light mode on click -->
+  <header>
+    <h1>
+      Lazy Photoshop
+      <span class="emoji" role="button" aria-label="Toggle light or dark mode" tabindex="0">🦁</span>
+    </h1>
+  </header>
+
+  <!-- ===================== NAV BAR ===================== -->
+  <nav>
+    Customize your Lazy Lion and master Photoshop Basics!
+  </nav>
+
+  <!-- ===================== MAIN LAYOUT ===================== -->
+  <!-- Two-column layout: checklist sidebar + mission content -->
+  <div class="main-layout">
+
+    <!-- ---- CHECKLIST SIDEBAR ---- -->
+    <aside class="checklist-section">
+
+      <!-- Lion image — click to open download popup -->
+      <img
+        src="https://raw2.seadn.io/ethereum/0x8943c7bac1914c9a7aba750bf2b6b09fd21037e0/6122557929ba8a7d9a6a17e6e632a63c.jpeg"
+        alt="Lazy Lion NFT"
+        aria-label="Lazy Lion image — click to download"
+      />
+
+      <!-- Download button triggers asset popup -->
+      <button id="download-button" aria-label="Download Lion Asset">Download Lion Asset</button>
+
+      <h4>Mission Checklist</h4>
+
+      <!-- Progress bar fills as checkboxes are checked -->
+      <div class="progress-bar"><div class="progress"></div></div>
+      <div class="score-display" id="score">Score: 50 / 110</div>
+      <div class="level-badge" id="level-badge">Level: Cub</div>
+
+      <!-- Each label/checkbox maps to a step in the Mission Breakdown -->
+      <label><input type="checkbox" aria-label="Mane and Fur recolored" /> Mane and Fur recolored</label>
+      <label><input type="checkbox" aria-label="Eyes recolored" /> Eyes recolored</label>
+      <label><input type="checkbox" aria-label="Layer copied" /> Layer copied</label>
+      <label><input type="checkbox" aria-label="Tie removed" /> Tie removed</label>
+      <label><input type="checkbox" aria-label="Shirt recolored" /> Shirt recolored</label>
+      <label><input type="checkbox" aria-label="Background changed" /> Background changed</label>
+      <label><input type="checkbox" aria-label="Shadow added" /> Shadow added</label>
+      <label><input type="checkbox" aria-label="Head isolated" /> Head isolated</label>
+      <label><input type="checkbox" aria-label="Filter applied" /> Filter applied</label>
+      <label><input type="checkbox" aria-label="Bonus trait added" /> Bonus trait added</label>
+
+      <!-- Roar button fires confetti celebration -->
+      <button onclick="fireConfetti()" aria-label="Roar for Confetti">Roar 🎉</button>
+
+      <!-- Collapsible save instructions -->
+      <details>
+        <summary><strong>Final Notes: Save Like a Pro</strong></summary>
+        <div class="description">
+          <ul>
+            <li>Save as <span class="key-term">.PSD</span> to keep layers: File &gt; Save As &gt; Photoshop (.PSD).</li>
+            <li>Export as <span class="key-term">.PNG</span> for transparency: File &gt; Export &gt; Quick Export as PNG.</li>
+            <li>Name files: <strong>yourname_LionEdit</strong> (main), <strong>yourname_LionEdit_Filter1</strong> (filtered).</li>
+          </ul>
+        </div>
+      </details>
+    </aside>
+
+    <!-- ---- MISSION STEPS ---- -->
+    <!-- Each <details> is one mission step with instructions + tutorial button -->
+    <section class="content-section">
+      <h2>Mission Breakdown</h2>
+      <p class="description">Click each task for detailed steps to transform your Lazy Lion.</p>
+
+      <!-- STEP 1 -->
+      <details>
+        <summary><strong>1. Mane &amp; Fur Recolored</strong></summary>
+        <div class="description">
+          <ul>
+            <li>
+              Click <span class="key-term">Magic Wand</span> (W) to select the mane and fur.
+              <ul>
+                <li>Uncheck <span class="key-term">Contiguous</span> to select all similar colors across disconnected areas.</li>
+                <li>Adjust <span class="key-term">Tolerance</span> (top toolbar) to control how similar colors must be to get selected.</li>
+              </ul>
+            </li>
+            <li>
+              Add a <span class="key-term">Hue/Saturation Adjustment Layer</span> after selecting your area.
+              <ul>
+                <li>This adds a new layer and changes color non-destructively.</li>
+                <li>Use the Properties panel to adjust the Hue slider.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <!-- Tutorial button: replace '#' with a real YouTube embed URL when ready -->
+        <button onclick="toggleVideo('v1')" aria-label="Watch Mane and Fur Recolored Tutorial">Watch Tutorial</button>
+        <div id="v1" class="video-placeholder">
+          <!-- TO ADD VIDEO: replace src="#" with your YouTube embed URL -->
+          <!-- Example: src="https://www.youtube.com/embed/VIDEO_ID" -->
+          <iframe width="100%" height="200" src="#" title="Mane and Fur Tutorial" allowfullscreen></iframe>
+        </div>
+      </details>
+
+      <!-- STEP 2 -->
+      <details>
+        <summary><strong>2. Eyes Recolored</strong></summary>
+        <div class="description">
+          <ul>
+            <li>
+              Use the <span class="key-term">Magic Wand</span> (W) to select the eyes.
+              <ul>
+                <li>Hold <strong>Shift</strong> to add the second eye to your selection.</li>
+                <li>Uncheck <span class="key-term">Contiguous</span> to grab both eyes if they're the same color but not touching.</li>
+              </ul>
+            </li>
+            <li>
+              Add a <span class="key-term">Hue/Saturation Adjustment Layer</span>.
+              <ul>
+                <li>Only do this once you've selected both eyes.</li>
+                <li>Change the eye color using the Hue slider.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <button onclick="toggleVideo('v2')" aria-label="Watch Eyes Recolored Tutorial">Watch Tutorial</button>
+        <div id="v2" class="video-placeholder">
+          <!-- TO ADD VIDEO: replace src="#" with your YouTube embed URL -->
+          <iframe width="100%" height="200" src="#" title="Eyes Recolored Tutorial" allowfullscreen></iframe>
+        </div>
+      </details>
+
+      <!-- STEP 3 -->
+      <details>
+        <summary><strong>3. Layer Copied</strong></summary>
+        <div class="description">
+          <ul>
+            <li>
+              Duplicate the lion layer:
+              <ul>
+                <li>Click the three lines in the top-right of the Layers panel and choose <strong>Duplicate Layer</strong>.</li>
+                <li>Or go to <strong>Layer &gt; Duplicate Layer</strong> from the top menu.</li>
+                <li>Or use shortcut <strong>Ctrl+J</strong> (Cmd+J on Mac).</li>
+              </ul>
+            </li>
+            <li><strong>Why?</strong> Duplicating allows you to make edits while preserving the original — a non-destructive workflow.</li>
+          </ul>
+        </div>
+        <button onclick="toggleVideo('v3')" aria-label="Watch Layer Copied Tutorial">Watch Tutorial</button>
+        <div id="v3" class="video-placeholder">
+          <!-- TO ADD VIDEO: replace src="#" with your YouTube embed URL -->
+          <iframe width="100%" height="200" src="#" title="Layer Copied Tutorial" allowfullscreen></iframe>
+        </div>
+      </details>
+
+      <!-- STEP 4 -->
+      <details>
+        <summary><strong>4. Tie Removed</strong></summary>
+        <div class="description">
+          <ul>
+            <li>Select the copied layer (not the original).</li>
+            <li>
+              Add a new blank layer.
+              <ul>
+                <li>Click the "+" button in the <span class="key-term">Layers Panel</span>.</li>
+              </ul>
+            </li>
+            <li>
+              Use the <span class="key-term">Eyedropper Tool</span> (I) to sample shirt color,
+              then paint over the tie using the <span class="key-term">Brush Tool</span> (B).
+            </li>
+            <li><strong>Optional:</strong> Keep layers separate unless you need to merge — merging is destructive.</li>
+          </ul>
+        </div>
+        <button onclick="toggleVideo('v4')" aria-label="Watch Tie Removed Tutorial">Watch Tutorial</button>
+        <div id="v4" class="video-placeholder">
+          <!-- TO ADD VIDEO: replace src="#" with your YouTube embed URL -->
+          <iframe width="100%" height="200" src="#" title="Tie Removed Tutorial" allowfullscreen></iframe>
+        </div>
+      </details>
+
+      <!-- STEP 5 -->
+      <details>
+        <summary><strong>5. Shirt Recolored</strong></summary>
+        <div class="description">
+          <ul>
+            <li>Make a copy of your current lion layer. Label one "Original" and keep it at the bottom — untouched.</li>
+            <li>
+              Use the <span class="key-term">Eyedropper Tool</span> to sample your desired shirt color.
+              <ul>
+                <li>This method is destructive, so work on the copied layer!</li>
+              </ul>
+            </li>
+            <li>
+              Use the <span class="key-term">Brush Tool</span> (B) to paint the shirt while preserving shadows and details.
+              <ul>
+                <li>Use a soft brush and lower opacity if needed.</li>
+                <li>Change brush size in the top-left toolbar.</li>
+                <li>You can also make a selection to stay inside the shirt area.</li>
+              </ul>
+            </li>
+            <li><strong>Note:</strong> Hue/Saturation does not work on black or white areas — painting is required.</li>
+          </ul>
+        </div>
+        <button onclick="toggleVideo('v5')" aria-label="Watch Shirt Recolored Tutorial">Watch Tutorial</button>
+        <div id="v5" class="video-placeholder">
+          <!-- TO ADD VIDEO: replace src="#" with your YouTube embed URL -->
+          <iframe width="100%" height="200" src="#" title="Shirt Recolored Tutorial" allowfullscreen></iframe>
+        </div>
+      </details>
+
+      <!-- STEP 6 -->
+      <details>
+        <summary><strong>6. Background Changed</strong></summary>
+        <div class="description">
+          <ul>
+            <li>
+              Select the background with the <span class="key-term">Magic Wand</span> tool.
+              <ul>
+                <li>Be sure <strong>Contiguous</strong> is checked if your background is a solid area.</li>
+                <li>Adjust <strong>Tolerance</strong> as needed to refine the selection.</li>
+              </ul>
+            </li>
+            <li>Invert the selection (Select &gt; Inverse) so the lion is selected instead.</li>
+            <li>
+              Add a <span class="key-term">Layer Mask</span> to hide the background non-destructively.
+              <ul>
+                <li>Layer mask icon is at the bottom of the <strong>Layers Panel</strong>.</li>
+              </ul>
+            </li>
+            <li>Add a new layer and insert a fun background (File &gt; Place Embedded). Move it below the lion layer.</li>
+          </ul>
+        </div>
+        <button onclick="toggleVideo('v6')" aria-label="Watch Background Changed Tutorial">Watch Tutorial</button>
+        <div id="v6" class="video-placeholder">
+          <!-- TO ADD VIDEO: replace src="#" with your YouTube embed URL -->
+          <iframe width="100%" height="200" src="#" title="Background Changed Tutorial" allowfullscreen></iframe>
+        </div>
+      </details>
+
+      <!-- STEP 7 -->
+      <details>
+        <summary><strong>7. Shadow Added</strong></summary>
+        <div class="description">
+          <ul>
+            <li>Right-click the lion layer and select <span class="key-term">Blending Options</span>.</li>
+            <li>
+              Enable <span class="key-term">Drop Shadow</span>.
+              <ul>
+                <li>Adjust size and distance for depth.</li>
+                <li>This is a layer style — non-destructive and editable anytime.</li>
+                <li>Found at the bottom of the <strong>Layers Panel</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <button onclick="toggleVideo('v7')" aria-label="Watch Shadow Added Tutorial">Watch Tutorial</button>
+        <div id="v7" class="video-placeholder">
+          <!-- TO ADD VIDEO: replace src="#" with your YouTube embed URL -->
+          <iframe width="100%" height="200" src="#" title="Shadow Added Tutorial" allowfullscreen></iframe>
+        </div>
+      </details>
+
+      <!-- STEP 8 -->
+      <details>
+        <summary><strong>8. Head Isolated</strong></summary>
+        <div class="description">
+          <ul>
+            <li>
+              Use the <span class="key-term">Polygonal Lasso Tool</span> (L) to carefully outline the lion's head.
+              <ul>
+                <li>Zoom in for precision.</li>
+                <li>Make sure you're on the correct layer before selecting!</li>
+              </ul>
+            </li>
+            <li>
+              Copy and paste the selection to a new layer.
+              <ul>
+                <li>Use Ctrl+C and Ctrl+V to copy and paste.</li>
+              </ul>
+            </li>
+            <li>
+              Export as <span class="key-term">.PNG</span> (File &gt; Export &gt; Quick Export as PNG).
+              <ul>
+                <li>.PNG allows for transparency.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <button onclick="toggleVideo('v8')" aria-label="Watch Head Isolated Tutorial">Watch Tutorial</button>
+        <div id="v8" class="video-placeholder">
+          <!-- TO ADD VIDEO: replace src="#" with your YouTube embed URL -->
+          <iframe width="100%" height="200" src="#" title="Head Isolated Tutorial" allowfullscreen></iframe>
+        </div>
+      </details>
+
+      <!-- STEP 9 -->
+      <details>
+        <summary><strong>9. Filter Applied</strong></summary>
+        <div class="description">
+          <ul>
+            <li>
+              Convert your layer to a <span class="key-term">Smart Object</span> (Right-click &gt; Convert to Smart Object).
+              <ul>
+                <li>This lets you apply filters non-destructively.</li>
+              </ul>
+            </li>
+            <li>Go to Filter &gt; Stylize &gt; <span class="key-term">Oil Paint</span> and tweak the settings.</li>
+            <li>Save your artwork as a <span class="key-term">.PNG</span> to show off your results.</li>
+          </ul>
+        </div>
+        <button onclick="toggleVideo('v9')" aria-label="Watch Filter Applied Tutorial">Watch Tutorial</button>
+        <div id="v9" class="video-placeholder">
+          <!-- TO ADD VIDEO: replace src="#" with your YouTube embed URL -->
+          <iframe width="100%" height="200" src="#" title="Filter Applied Tutorial" allowfullscreen></iframe>
+        </div>
+      </details>
+
+      <!-- STEP 10 -->
+      <details>
+        <summary><strong>10. Bonus Trait Added</strong></summary>
+        <div class="description">
+          <ul>
+            <li>Create a new layer in the <span class="key-term">Layers Panel</span>.</li>
+            <li>
+              Use the <span class="key-term">Brush Tool</span> (B) to draw a new trait — your own original idea!
+              <ul>
+                <li>Optional: Use an image reference to help with design.</li>
+              </ul>
+            </li>
+            <li>This is for our most elite cubs. Creativity counts! Save your version as a <span class="key-term">.PNG</span>.</li>
+          </ul>
+        </div>
+        <button onclick="toggleVideo('v10')" aria-label="Watch Bonus Trait Added Tutorial">Watch Tutorial</button>
+        <div id="v10" class="video-placeholder">
+          <!-- TO ADD VIDEO: replace src="#" with your YouTube embed URL -->
+          <iframe width="100%" height="200" src="#" title="Bonus Trait Tutorial" allowfullscreen></iframe>
+        </div>
+      </details>
+
+    </section>
+  </div><!-- end .main-layout -->
+
+  <!-- ===================== LION GALLERY ===================== -->
+  <!-- Auto-scrolling carousel of Lazy Lion images -->
+  <div class="carousel-section">
+    <h2>Lion Gallery</h2>
+    <div class="carousel-container">
+      <!-- JS populates this track with lion images (duplicated for seamless loop) -->
+      <div class="carousel-track"></div>
+    </div>
+  </div>
+
+  <!-- ===================== VOCABULARY CARDS ===================== -->
+  <!-- Hover over each card to reveal the definition -->
+  <div class="terms-section">
+    <h2>Top 12 Lazy Photoshop Design Terms</h2>
+    <div class="terms-container">
+
+      <div class="term-card" tabindex="0">
+        <div class="term-card-inner">
+          <div class="term-front">Magic Wand</div>
+          <div class="term-back">A tool that selects similar colors quickly and easily.</div>
+        </div>
+      </div>
+
+      <div class="term-card" tabindex="0">
+        <div class="term-card-inner">
+          <div class="term-front">Contiguous</div>
+          <div class="term-back">Limits selection to touching pixels of the same color.</div>
+        </div>
+      </div>
+
+      <div class="term-card" tabindex="0">
+        <div class="term-card-inner">
+          <div class="term-front">Tolerance</div>
+          <div class="term-back">Adjusts how similar selected colors need to be.</div>
+        </div>
+      </div>
+
+      <div class="term-card" tabindex="0">
+        <div class="term-card-inner">
+          <div class="term-front">Adjustment Layer</div>
+          <div class="term-back">Lets you change color, brightness, etc., without harming the original.</div>
+        </div>
+      </div>
+
+      <div class="term-card" tabindex="0">
+        <div class="term-card-inner">
+          <div class="term-front">Destructive Editing</div>
+          <div class="term-back">Permanently changes the image.</div>
+        </div>
+      </div>
+
+      <div class="term-card" tabindex="0">
+        <div class="term-card-inner">
+          <div class="term-front">Non-Destructive Editing</div>
+          <div class="term-back">Preserves the original image while editing.</div>
+        </div>
+      </div>
+
+      <div class="term-card" tabindex="0">
+        <div class="term-card-inner">
+          <div class="term-front">.PNG</div>
+          <div class="term-back">File format that supports transparency.</div>
+        </div>
+      </div>
+
+      <div class="term-card" tabindex="0">
+        <div class="term-card-inner">
+          <div class="term-front">.PSD</div>
+          <div class="term-back">Photoshop's layered file format.</div>
+        </div>
+      </div>
+
+      <div class="term-card" tabindex="0">
+        <div class="term-card-inner">
+          <div class="term-front">Resolution</div>
+          <div class="term-back">Image clarity defined by pixels per inch (PPI).</div>
+        </div>
+      </div>
+
+      <div class="term-card" tabindex="0">
+        <div class="term-card-inner">
+          <div class="term-front">Layer Mask</div>
+          <div class="term-back">Hides or reveals parts of a layer non-destructively.</div>
+        </div>
+      </div>
+
+      <div class="term-card" tabindex="0">
+        <div class="term-card-inner">
+          <div class="term-front">Transparency</div>
+          <div class="term-back">Parts of the image are see-through (only possible in formats like .PNG).</div>
+        </div>
+      </div>
+
+      <div class="term-card" tabindex="0">
+        <div class="term-card-inner">
+          <div class="term-front">Intellectual Property</div>
+          <div class="term-back">Original creative works protected by law. Mr. Livingston owns this Lazy Lion image, allowing its use in his lessons.</div>
+        </div>
+      </div>
+
+    </div><!-- end .terms-container -->
+
+    <h3>Test Your Vocabulary Knowledge</h3>
+    <!-- Quiz link — update href when quiz is live -->
+    <button
+      onclick="window.location.href='https://www.livingbots.io/lazyquiz'"
+      title="You can unlock unique items"
+      aria-label="Go to Vocabulary Quiz"
+    >Take the Quiz</button>
+  </div><!-- end .terms-section -->
+
+  <!-- ===================== SUBMISSION SECTION ===================== -->
+  <!-- Students upload their finished .PNG files here -->
+  <div class="submission-section">
+    <h3>Submit Your Lions Here</h3>
+    <p class="description">Upload 3 .png files: Head, Colored Lion, Filtered Lion. Add a bonus trait for Lion King!</p>
+    <input type="file" id="file-upload" accept=".png" multiple aria-label="Upload PNG files" />
+    <button id="file-submit" aria-label="Submit Files">Submit Files</button>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <p>Made with 🦁 by <a href="https://www.livingbots.io" target="_blank" rel="noopener">LivingBots.io</a></p>
+  </footer>
+
+  <!-- Confetti canvas (used by the library — keep this here) -->
+  <canvas class="confetti"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
